@@ -1,7 +1,7 @@
 name: FunShop
 version: 1.0.0
 main: de.tommypiv.funsmp.funshop.FunShop
-api-version: '1.21'
+api-version: '26.4.1'
 author: TommyPriv
 description: Configurable GUI shop for FunSMP
 softdepend: [Vault]
