@@ -260,7 +260,6 @@ public final class FunShop extends JavaPlugin implements Listener, CommandExecut
         if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
             if (!sender.hasPermission("funshop.admin.reload")) { sender.sendMessage(component("<red>" + message("no-permission"))); return true; }
             loadShopConfig(); setupEconomy();
-            org.bukkit.configuration.file.YamlConfiguration.reloadConfiguration(new java.io.File(getDataFolder(), "messages.yml"));
             sender.sendMessage(component(messages().getString("prefix", "") + message("reloaded")));
             return true;
         }
@@ -348,12 +347,14 @@ public final class FunShop extends JavaPlugin implements Listener, CommandExecut
         if (buying) {
             if (economy.getBalance(player) + 1.0E-8 < total) { send(player, "insufficient-money"); play(player, "error"); return; }
             ItemStack purchase = new ItemStack(item.material(), amount);
-            Map<Integer, ItemStack> overflow = player.getInventory().addItem(purchase.clone());
-            if (!overflow.isEmpty()) { send(player, "inventory-full"); play(player, "error"); return; }
+            if (!canFit(player.getInventory(), purchase)) { send(player, "inventory-full"); play(player, "error"); return; }
             var response = economy.withdrawPlayer(player, total);
-            if (!response.transactionSuccess()) {
+            if (!response.transactionSuccess()) { send(player, "insufficient-money"); play(player, "error"); return; }
+            Map<Integer, ItemStack> overflow = player.getInventory().addItem(purchase.clone());
+            if (!overflow.isEmpty()) {
                 removeItems(player.getInventory(), item.material(), amount);
-                send(player, "insufficient-money"); play(player, "error"); return;
+                economy.depositPlayer(player, total);
+                send(player, "inventory-full"); play(player, "error"); return;
             }
             sendRaw(player, message("transaction-buy").replace("<amount>", String.valueOf(amount))
                     .replace("<item>", PLAIN.serialize(component(item.name()))).replace("<price>", money(total)));
@@ -370,6 +371,16 @@ public final class FunShop extends JavaPlugin implements Listener, CommandExecut
         }
         play(player, "transaction");
         openTrade(player, category, itemId, page);
+    }
+    private boolean canFit(PlayerInventory inventory, ItemStack item) {
+        int capacity = 0;
+        int max = item.getMaxStackSize();
+        for (ItemStack stack : inventory.getStorageContents()) {
+            if (stack == null || stack.getType().isAir()) capacity += max;
+            else if (stack.isSimilar(item)) capacity += Math.max(0, max - stack.getAmount());
+            if (capacity >= item.getAmount()) return true;
+        }
+        return false;
     }
     private int countItems(PlayerInventory inventory, Material material) {
         int count = 0;
