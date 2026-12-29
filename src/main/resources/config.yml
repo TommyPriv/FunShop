@@ -1,0 +1,109 @@
+settings:
+  currency-symbol: "$"
+  max-custom-amount: 2304
+  sounds:
+    open: UI_BUTTON_CLICK
+    transaction: ENTITY_EXPERIENCE_ORB_PICKUP
+    error: ENTITY_VILLAGER_NO
+gui:
+  main:
+    title: "<white>Fun<aqua>Shop"
+    size: 27
+    category-slots: [10, 12, 14, 16]
+    close-slot: 22
+  category:
+    size: 54
+    title: "<white>{category}"
+    back-slot: 45
+    previous-slot: 48
+    next-slot: 50
+    close-slot: 53
+  trade:
+    size: 27
+    title: "<white>{item}"
+    buy-slot: 11
+    sell-slot: 15
+    back-slot: 18
+    close-slot: 26
+  filler:
+    enabled: true
+    material: GRAY_STAINED_GLASS_PANE
+    name: " "
+quantities: [1, 16, 32, 64]
+categories:
+  essen:
+    enabled: true
+    name: "<green>Essen"
+    material: COOKED_BEEF
+    slot: 10
+    items:
+      steak: { material: COOKED_BEEF, name: "<gold>Steak", lore: ["<gray>Freshly cooked."], buy-price: 15, sell-price: 5, buy-enabled: true, sell-enabled: true, enabled: true }
+      bread: { material: BREAD, name: "<gold>Brot", lore: [], buy-price: 8, sell-price: 3, enabled: true }
+      baked_potato: { material: BAKED_POTATO, name: "<gold>Gebackene Kartoffel", lore: [], buy-price: 6, sell-price: 2, enabled: true }
+      golden_carrot: { material: GOLDEN_CARROT, name: "<gold>Goldene Karotte", lore: [], buy-price: 18, sell-price: 6, enabled: true }
+      apple: { material: APPLE, name: "<gold>Apfel", lore: [], buy-price: 5, sell-price: 1, enabled: true }
+      golden_apple: { material: GOLDEN_APPLE, name: "<gold>Goldener Apfel", lore: [], buy-price: 120, sell-price: 40, enabled: true }
+      carrot: { material: CARROT, name: "<gold>Karotte", lore: [], buy-price: 4, sell-price: 1, enabled: true }
+      potato: { material: POTATO, name: "<gold>Kartoffel", lore: [], buy-price: 4, sell-price: 1, enabled: true }
+      cake: { material: CAKE, name: "<gold>Kuchen", lore: [], buy-price: 45, sell-price: 15, enabled: true }
+      pumpkin_pie: { material: PUMPKIN_PIE, name: "<gold>Kürbiskuchen", lore: [], buy-price: 18, sell-price: 6, enabled: true }
+      melon_slice: { material: MELON_SLICE, name: "<gold>Melonenscheibe", lore: [], buy-price: 2, sell-price: 0.5, enabled: true }
+      cookie: { material: COOKIE, name: "<gold>Keks", lore: [], buy-price: 2, sell-price: 0.5, enabled: true }
+      cooked_salmon: { material: COOKED_SALMON, name: "<gold>Gekochter Lachs", lore: [], buy-price: 16, sell-price: 5, enabled: true }
+      cooked_porkchop: { material: COOKED_PORKCHOP, name: "<gold>Gebratenes Schweinefleisch", lore: [], buy-price: 14, sell-price: 4, enabled: true }
+  ausruestung:
+    enabled: true
+    name: "<aqua>Ausrüstung"
+    material: ENDER_PEARL
+    slot: 12
+    items:
+      ender_pearl: { material: ENDER_PEARL, name: "<aqua>Enderperle", lore: [], buy-price: 100, sell-price: 35, enabled: true }
+      blaze_rod: { material: BLAZE_ROD, name: "<aqua>Lohenrute", lore: [], buy-price: 35, sell-price: 10, enabled: true }
+      enchanted_golden_apple: { material: ENCHANTED_GOLDEN_APPLE, name: "<aqua>Verzauberter goldener Apfel", lore: [], buy-price: 900, sell-price: 300, enabled: true }
+      obsidian: { material: OBSIDIAN, name: "<aqua>Obsidian", lore: [], buy-price: 30, sell-price: 10, enabled: true }
+      totem: { material: TOTEM_OF_UNDYING, name: "<aqua>Totem der Unsterblichkeit", lore: [], buy-price: 1200, sell-price: 400, enabled: true }
+      arrow: { material: ARROW, name: "<aqua>Pfeil", lore: [], buy-price: 3, sell-price: 1, enabled: true }
+      shield: { material: SHIELD, name: "<aqua>Schild", lore: [], buy-price: 60, sell-price: 20, enabled: true }
+      firework: { material: FIREWORK_ROCKET, name: "<aqua>Feuerwerksrakete", lore: [], buy-price: 12, sell-price: 4, enabled: true }
+      slime_block: { material: SLIME_BLOCK, name: "<aqua>Schleimblock", lore: [], buy-price: 25, sell-price: 8, enabled: true }
+      tnt: { material: TNT, name: "<aqua>TNT", lore: [], buy-price: 80, sell-price: 25, enabled: true }
+      iron_block: { material: IRON_BLOCK, name: "<aqua>Eisenblock", lore: [], buy-price: 90, sell-price: 30, enabled: true }
+      gold_block: { material: GOLD_BLOCK, name: "<aqua>Goldblock", lore: [], buy-price: 180, sell-price: 60, enabled: true }
+      diamond: { material: DIAMOND, name: "<aqua>Diamant", lore: [], buy-price: 250, sell-price: 80, enabled: true }
+      emerald: { material: EMERALD, name: "<aqua>Smaragd", lore: [], buy-price: 160, sell-price: 50, enabled: true }
+  nether:
+    enabled: true
+    name: "<red>Nether"
+    material: NETHERRACK
+    slot: 14
+    items:
+      netherrack: { material: NETHERRACK, name: "<red>Netherrack", lore: [], buy-price: 3, sell-price: 1, enabled: true }
+      nether_bricks: { material: NETHER_BRICKS, name: "<red>Netherziegel", lore: [], buy-price: 12, sell-price: 4, enabled: true }
+      nether_wart: { material: NETHER_WART, name: "<red>Netherwarze", lore: [], buy-price: 12, sell-price: 4, enabled: true }
+      soul_sand: { material: SOUL_SAND, name: "<red>Seelensand", lore: [], buy-price: 8, sell-price: 2, enabled: true }
+      soul_soil: { material: SOUL_SOIL, name: "<red>Seelenerde", lore: [], buy-price: 8, sell-price: 2, enabled: true }
+      quartz: { material: QUARTZ, name: "<red>Netherquarz", lore: [], buy-price: 20, sell-price: 6, enabled: true }
+      glowstone: { material: GLOWSTONE, name: "<red>Glowstone", lore: [], buy-price: 15, sell-price: 5, enabled: true }
+      magma_block: { material: MAGMA_BLOCK, name: "<red>Magmablock", lore: [], buy-price: 12, sell-price: 4, enabled: true }
+      blackstone: { material: BLACKSTONE, name: "<red>Schwarzstein", lore: [], buy-price: 6, sell-price: 2, enabled: true }
+      basalt: { material: BASALT, name: "<red>Basalt", lore: [], buy-price: 6, sell-price: 2, enabled: true }
+      crimson_stem: { material: CRIMSON_STEM, name: "<red>Karmesinstiel", lore: [], buy-price: 14, sell-price: 4, enabled: true }
+      warped_stem: { material: WARPED_STEM, name: "<red>Wirrstiel", lore: [], buy-price: 14, sell-price: 4, enabled: true }
+      nether_gold_ore: { material: NETHER_GOLD_ORE, name: "<red>Nethergolderz", lore: [], buy-price: 25, sell-price: 8, enabled: true }
+      ancient_debris: { material: ANCIENT_DEBRIS, name: "<red>Antike Trümmer", lore: [], buy-price: 500, sell-price: 150, enabled: true }
+  end:
+    enabled: true
+    name: "<light_purple>End"
+    material: END_STONE
+    slot: 16
+    items:
+      end_stone: { material: END_STONE, name: "<light_purple>Endstein", lore: [], buy-price: 8, sell-price: 2, enabled: true }
+      end_stone_bricks: { material: END_STONE_BRICKS, name: "<light_purple>Endsteinziegel", lore: [], buy-price: 12, sell-price: 4, enabled: true }
+      chorus_fruit: { material: CHORUS_FRUIT, name: "<light_purple>Chorusfrucht", lore: [], buy-price: 20, sell-price: 6, enabled: true }
+      popped_chorus_fruit: { material: POPPED_CHORUS_FRUIT, name: "<light_purple>Geplatzte Chorusfrucht", lore: [], buy-price: 25, sell-price: 8, enabled: true }
+      purpur_block: { material: PURPUR_BLOCK, name: "<light_purple>Purpurblock", lore: [], buy-price: 15, sell-price: 5, enabled: true }
+      purpur_pillar: { material: PURPUR_PILLAR, name: "<light_purple>Purpursäule", lore: [], buy-price: 15, sell-price: 5, enabled: true }
+      end_rod: { material: END_ROD, name: "<light_purple>Endstab", lore: [], buy-price: 35, sell-price: 10, enabled: true }
+      shulker_shell: { material: SHULKER_SHELL, name: "<light_purple>Shulker-Schale", lore: [], buy-price: 180, sell-price: 60, enabled: true }
+      dragon_breath: { material: DRAGON_BREATH, name: "<light_purple>Drachenatem", lore: [], buy-price: 100, sell-price: 30, enabled: true }
+      dragon_egg: { material: DRAGON_EGG, name: "<red>Drachenei", lore: [], buy-price: 1000000, sell-price: 0, buy-enabled: false, sell-enabled: false, enabled: false }

@@ -1,0 +1,24 @@
+name: FunShop
+version: 1.0.0
+main: de.tommypiv.funsmp.funshop.FunShop
+api-version: '1.21'
+author: TommyPriv
+description: Configurable GUI shop for FunSMP
+softdepend: [Vault]
+commands:
+  shop:
+    description: Opens the FunShop
+    usage: /shop [reload|open <player>]
+    permission: funshop.use
+permissions:
+  funshop.use:
+    default: true
+  funshop.admin:
+    default: op
+    children:
+      funshop.admin.reload: true
+      funshop.admin.open: true
+  funshop.admin.reload:
+    default: op
+  funshop.admin.open:
+    default: op
