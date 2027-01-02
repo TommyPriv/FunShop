@@ -225,7 +225,7 @@ public final class FunShop extends JavaPlugin implements Listener, CommandExecut
         List<String> lore = new ArrayList<>(item.lore());
         lore.add("<gray>Buy: <green>" + money(item.buyPrice()));
         lore.add("<gray>Sell: <gold>" + money(item.sellPrice()));
-        put(holder, size / 2, icon(item.material(), item.name(), lore), null);
+        put(holder, 4, icon(item.material(), item.name(), lore), null);
         int[] quantities = getConfig().getIntegerList("quantities").stream().filter(n -> n != null && n > 0).mapToInt(Integer::intValue).distinct().limit(4).toArray();
         int[] buySlots = {10, 11, 12, 13}, sellSlots = {14, 15, 16, 17};
         for (int i = 0; i < quantities.length; i++) {
